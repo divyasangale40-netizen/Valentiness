@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Catch the Hearts ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #ff758c, #ff7eb3);
+    font-family: 'Arial', sans-serif;
+  }
+  h1 {
+    text-align: center;
+    color: white;
+    margin: 10px;
+  }
+  #score {
+    position: fixed;
+    top: 10px;
+    right: 15px;
+    color: white;
+    font-size: 20px;
+  }
+  .heart {
+    position: absolute;
+    font-size: 30px;
+    cursor: pointer;
+    user-select: none;
+  }
+  #msg {
+    position: fixed;
+    bottom: 40%;
+    width: 100%;
+    text-align: center;
+    font-size: 24px;
+    color: white;
+    display: none;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>💖 Catch the Hearts – Renu 💖</h1>
+<div id="score">Score: 0</div>
+<div id="msg"></div>
+
+<script>
+let score = 0;
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * (window.innerWidth - 30) + "px";
+  heart.style.top = "-40px";
+  document.body.appendChild(heart);
+
+  let fall = setInterval(() => {
+    heart.style.top = heart.offsetTop + 5 + "px";
+
+    if (heart.offsetTop > window.innerHeight) {
+      clearInterval(fall);
+      heart.remove();
+      funnyMsg("😜 Missed! Love is running away!");
+    }
+  }, 20);
+
+  heart.onclick = () => {
+    clearInterval(fall);
+    heart.remove();
+    score++;
+    document.getElementById("score").innerText = "Score: " + score;
+
+    if (score === 10) {
+      romanticWin();
+    }
+  };
+}
+
+function funnyMsg(text) {
+  const msg = document.getElementById("msg");
+  msg.innerText = text;
+  msg.style.display = "block";
+  setTimeout(() => msg.style.display = "none", 800);
+}
+
+function romanticWin() {
+  const msg = document.getElementById("msg");
+  msg.innerHTML = "😍 Renu, I caught all hearts just for YOU 💖<br>Will you be mine forever? 💍";
+  msg.style.display = "block";
+}
+
+setInterval(createHeart, 1000);
+</script>
+
+</body>
+</html>
